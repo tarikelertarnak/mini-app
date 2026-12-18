@@ -7,12 +7,13 @@ Kurulumsuz, tek dosyalık masaüstü yardımcı uygulaması. `.NET Framework 4.x
 `Spam.exe` dosyasını çift tıkla. Görev Yöneticisi'nde işlem adı **`Spam`** olarak görünür.
 
 - **START** (yeşil): gönderimi başlatır, **STOP** (kırmızı) olur.
+- **metin** (butondan hemen sonra): yazılacak metin (varsayılan `Spam`).
 - **ms**: her gönderimden önce panoya kopyalayıp `Ctrl+V` yaptıktan sonra beklenecek süre (varsayılan `3000`).
-- **kere**: `Spam` kelimesinin kaç kez tekrarlanacağı (varsayılan `1`). Örn `2` → `Spam Spam`.
+- **kere**: metnin kaç kez tekrarlanacağı (varsayılan `1`). Örn `2` → `Spam Spam`.
 
-Akış: panoya `Spam` (kere kadar, aralarında boşluk) yaz → `Ctrl+V` → `ms` kadar bekle → `Enter`.
+Akış: panoya metin (kere kadar, aralarında boşluk) yaz → `Ctrl+V` → `ms` kadar bekle → `Enter`.
 
-Renkler sistem temasını (light/dark) algılayıp ona göre ayarlanır. Textbox'lara tıklayıp doğrudan düzenleyebilirsin; değişiklikler çalışırken anında geçerli olur, kaydetme gerekmez.
+Renkler sistem temasını (light/dark) algılayıp ona göre ayarlanır. Textbox'lara tıklayıp doğrudan düzenleyebilirsin; değişiklikler çalışırken anında geçerli olur, kaydetme gerekmez. `ms` ve `kere` kutularına yalnızca sayı yazılabilir (harfler sessizce engellenir).
 
 ## Yeniden derleme
 

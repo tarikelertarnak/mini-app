@@ -7,14 +7,13 @@ namespace SpamApp
 {
     public class SpamForm : Form
     {
-        private const string Spam = "Spam";
-
         private static readonly Color Yesil = Color.FromArgb(46, 139, 87);
         private static readonly Color Kirmizi = Color.FromArgb(200, 48, 48);
 
         private bool active;
         private System.Windows.Forms.Timer timer;
         private Button toggle;
+        private TextBox textBox;
         private TextBox msBox;
         private TextBox countBox;
         private ToolTip tip;
@@ -50,7 +49,7 @@ namespace SpamApp
             this.TopMost = true;
             this.StartPosition = FormStartPosition.Manual;
             this.Location = new Point(1180, 720);
-            this.Size = new Size(300, 80);
+            this.Size = new Size(440, 80);
             this.Font = SystemFonts.MessageBoxFont;
 
             try
@@ -86,16 +85,22 @@ namespace SpamApp
             tip.SetToolTip(toggle, "Baslat / Durdur");
             this.Controls.Add(toggle);
 
-            // ponytail: tum kontroller ayni y'de ve ayni 32px yukseklikte -- label'lar kutulari kesmiyor
-            msBox = MakeBox("3000", 100, bg, fg);
+            // ponytail: butondan hemen sonra yazilacak metin kutusu; hepsi ayni y'de, ayni 32px yukseklikte
+            textBox = MakeBox("Spam", 98, 120, bg, fg);
+            tip.SetToolTip(textBox, "Yazilacak metin");
+            this.Controls.Add(textBox);
+
+            msBox = MakeBox("3000", 224, 52, bg, fg);
+            msBox.KeyPress += NumOnly_KeyPress;
             tip.SetToolTip(msBox, "Ctrl+V sonrasi bekleme (ms)");
             this.Controls.Add(msBox);
-            this.Controls.Add(MakeLabel("ms", 153, 24, bg, fg));
+            this.Controls.Add(MakeLabel("ms", 279, 22, bg, fg));
 
-            countBox = MakeBox("1", 180, bg, fg);
-            tip.SetToolTip(countBox, "Spam kac kez tekrarlanacak");
+            countBox = MakeBox("1", 306, 52, bg, fg);
+            countBox.KeyPress += NumOnly_KeyPress;
+            tip.SetToolTip(countBox, "Metin kac kez tekrarlanacak");
             this.Controls.Add(countBox);
-            this.Controls.Add(MakeLabel("kere", 235, 45, bg, fg));
+            this.Controls.Add(MakeLabel("kere", 361, 34, bg, fg));
 
             timer = new System.Windows.Forms.Timer { Interval = 1000 };
             timer.Tick += Timer_Tick;
@@ -104,21 +109,19 @@ namespace SpamApp
             active = false;
         }
 
-        private TextBox MakeBox(string text, int x, Color bg, Color fg)
+        private TextBox MakeBox(string text, int x, int w, Color bg, Color fg)
         {
-            // ponytail: start butonuyla birebir ayni dikey olcu (y=8, h=32), duzenlenebilir
-            var box = new TextBox
+            return new TextBox
             {
                 Text = text,
                 Location = new Point(x, 8),
-                Size = new Size(52, 32),
+                Size = new Size(w, 32),
                 Font = this.Font,
                 TextAlign = HorizontalAlignment.Center,
                 BackColor = bg,
                 ForeColor = fg,
                 BorderStyle = BorderStyle.FixedSingle
             };
-            return box;
         }
 
         private Label MakeLabel(string text, int x, int w, Color bg, Color fg)
@@ -132,6 +135,13 @@ namespace SpamApp
                 BackColor = bg,
                 Font = this.Font
             };
+        }
+
+        // ponytail: sayi disi karakterleri sessizce yut -- ne yazilir ne uyarilir
+        private void NumOnly_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+                e.Handled = true;
         }
 
         private static int ReadInt(TextBox box, int fallback, int min)
@@ -171,7 +181,9 @@ namespace SpamApp
         private void Timer_Tick(object sender, EventArgs e)
         {
             if (!active) return;
-            // ponytail: her tick'te kutulari yeniden oku -- kaydetmeye gerek yok, calisirken degisebilir
+            // ponytail: her tick'te kutulari yeniden oku -- kaydetme yok, calisirken degisebilir
+            string metin = textBox.Text;
+            if (string.IsNullOrEmpty(metin)) metin = "Spam";
             int kere = ReadInt(countBox, 1, 1);
             int bekle = ReadInt(msBox, 3000, 0);
 
@@ -179,7 +191,7 @@ namespace SpamApp
             for (int i = 0; i < kere; i++)
             {
                 if (i > 0) sb.Append(' ');
-                sb.Append(Spam);
+                sb.Append(metin);
             }
 
             Clipboard.SetText(sb.ToString());
