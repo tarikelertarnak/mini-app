@@ -7,13 +7,11 @@ namespace SpamApp
 {
     public class SpamForm : Form
     {
-        private const string Spam = "spam";
+        // ponytail: metin kisa tutuldu; bosluklu iki kopya
+        private const string Spam = "Spam Spam";
 
-        private static readonly Color Bg = Color.FromArgb(28, 30, 38);
-        private static readonly Color Panel = Color.FromArgb(38, 41, 52);
         private static readonly Color Yesil = Color.FromArgb(46, 139, 87);
         private static readonly Color Kirmizi = Color.FromArgb(200, 48, 48);
-        private static readonly Color Muted = Color.FromArgb(150, 156, 170);
 
         private bool active;
         private int remaining;
@@ -31,16 +29,6 @@ namespace SpamApp
             Application.Run(new SpamForm());
         }
 
-        protected override CreateParams CreateParams
-        {
-            get
-            {
-                CreateParams cp = base.CreateParams;
-                cp.ExStyle |= 0x08000000; // WS_EX_NOACTIVATE: tiklama hedef uygulamada kalsin
-                return cp;
-            }
-        }
-
         public SpamForm()
         {
             this.Text = "Spam";
@@ -49,17 +37,22 @@ namespace SpamApp
             this.TopMost = true;
             this.StartPosition = FormStartPosition.Manual;
             this.Location = new Point(1180, 720);
-            this.Size = new Size(268, 80);
-            this.BackColor = Bg;
-            this.Font = new Font("Segoe UI", 9);
+            this.Size = new Size(292, 80);
+            this.Font = SystemFonts.MessageBoxFont;
 
-            // ponytail: exe'ye gomulmuz ikonu form baskligina da uygula (harici dosya yok)
+            // ponytail: exe'ye gomulu ikonu form baskligina da uygula (harici dosya yok)
             try
             {
                 Icon ico = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
                 if (ico != null) this.Icon = ico;
             }
             catch { }
+
+            // sistem/baski temasindan renkler
+            Color sysBg = SystemColors.Window;
+            Color sysFg = SystemColors.ControlText;
+            this.BackColor = sysBg;
+            this.ForeColor = sysFg;
 
             tip = new ToolTip { UseFading = false, InitialDelay = 200 };
 
@@ -71,7 +64,7 @@ namespace SpamApp
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Yesil,
                 ForeColor = Color.White,
-                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                Font = new Font(this.Font, FontStyle.Bold),
                 Cursor = Cursors.Hand
             };
             toggle.FlatAppearance.BorderSize = 0;
@@ -81,15 +74,15 @@ namespace SpamApp
             tip.SetToolTip(toggle, "Baslat / Durdur");
             this.Controls.Add(toggle);
 
-            msBox = MakeBox("1000", 100);
-            tip.SetToolTip(msBox, "Her gonderimden once beklenecek sure (ms)");
+            msBox = MakeBox("3000", 100, 60, sysBg, sysFg);
+            tip.SetToolTip(msBox, "Ctrl+V sonrasi bekleme (ms)");
             this.Controls.Add(msBox);
-            this.Controls.Add(MakeLabel("ms", 164, 16));
+            this.Controls.Add(MakeLabel("ms", 164, sysBg, sysFg));
 
-            countBox = MakeBox("1", 192, 40);
+            countBox = MakeBox("1", 192, 60, sysBg, sysFg);
             tip.SetToolTip(countBox, "Kac kez gonderilecek");
             this.Controls.Add(countBox);
-            this.Controls.Add(MakeLabel("kere", 234, 16));
+            this.Controls.Add(MakeLabel("kere", 256, sysBg, sysFg));
 
             timer = new System.Windows.Forms.Timer { Interval = 1000 };
             timer.Tick += Timer_Tick;
@@ -99,32 +92,32 @@ namespace SpamApp
             remaining = 0;
         }
 
-        private TextBox MakeBox(string text, int x, int w = 60)
+        private TextBox MakeBox(string text, int x, int w, Color bg, Color fg)
         {
-            var box = new TextBox
+            // ponytail: butonla ayni yukseklik (32), varsayilan sistem textbox gorunumu -- tiklanabilir
+            return new TextBox
             {
                 Text = text,
                 Location = new Point(x, 8),
                 Size = new Size(w, 32),
-                Font = new Font("Segoe UI", 10),
+                Font = this.Font,
                 TextAlign = HorizontalAlignment.Center,
-                BackColor = Panel,
-                ForeColor = Color.White,
+                BackColor = bg,
+                ForeColor = fg,
                 BorderStyle = BorderStyle.FixedSingle
             };
-            return box;
         }
 
-        private Label MakeLabel(string text, int x, int y)
+        private Label MakeLabel(string text, int x, Color bg, Color fg)
         {
             return new Label
             {
                 Text = text,
-                Location = new Point(x, y),
+                Location = new Point(x, 16),
                 Size = new Size(34, 20),
-                ForeColor = Muted,
-                BackColor = Bg,
-                Font = new Font("Segoe UI", 9)
+                ForeColor = fg,
+                BackColor = bg,
+                Font = this.Font
             };
         }
 
@@ -166,7 +159,7 @@ namespace SpamApp
         private void Timer_Tick(object sender, EventArgs e)
         {
             if (!active) return;
-            int bekle = ReadInt(msBox, 1000, 0);
+            int bekle = ReadInt(msBox, 3000, 0);
             Clipboard.SetText(Spam);
             SendKeys.SendWait("^{V}");
             Thread.Sleep(bekle);

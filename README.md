@@ -7,10 +7,12 @@ Kurulumsuz, tek dosyalık masaüstü yardımcı uygulaması. `.NET Framework 4.x
 `Spam.exe` dosyasını çift tıkla. Görev Yöneticisi'nde işlem adı **`Spam`** olarak görünür.
 
 - **START** (yeşil): gönderimi başlatır, **STOP** (kırmızı) olur.
-- **ms**: her gönderimden önce panoya kopyalayıp `Ctrl+V` yaptıktan sonra beklenecek süre (varsayılan `1000`).
+- **ms**: her gönderimden önce panoya kopyalayıp `Ctrl+V` yaptıktan sonra beklenecek süre (varsayılan `3000`).
 - **kere**: kaç kez gönderileceği (varsayılan `1`). Sayı bitince otomatik STOP olur.
 
-Akış: panoya `spam` yaz → `Ctrl+V` → `ms` kadar bekle → `Enter`.
+Akış: panoya `Spam Spam` yaz → `Ctrl+V` → `ms` kadar bekle → `Enter`.
+
+Renkler sistem temasından alınır. Textbox'lara tıklayıp doğrudan düzenleyebilirsin.
 
 ## Yeniden derleme
 
