@@ -49,7 +49,7 @@ namespace SpamApp
             this.TopMost = true;
             this.StartPosition = FormStartPosition.Manual;
             this.Location = new Point(1180, 720);
-            this.Size = new Size(440, 80);
+            this.Size = new Size(380, 80);
             this.Font = SystemFonts.MessageBoxFont;
 
             try
@@ -71,7 +71,7 @@ namespace SpamApp
             {
                 Text = "START",
                 Location = new Point(10, 8),
-                Size = new Size(82, 32),
+                Size = new Size(52, 32),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Yesil,
                 ForeColor = Color.White,
@@ -86,21 +86,21 @@ namespace SpamApp
             this.Controls.Add(toggle);
 
             // ponytail: butondan hemen sonra yazilacak metin kutusu; hepsi ayni y'de, ayni 32px yukseklikte
-            textBox = MakeBox("Spam", 98, 120, bg, fg);
+            textBox = MakeBox("Spam", 68, 80, bg, fg);
             tip.SetToolTip(textBox, "Yazilacak metin");
             this.Controls.Add(textBox);
 
-            msBox = MakeBox("3000", 224, 52, bg, fg);
+            msBox = MakeBox("3000", 154, 52, bg, fg);
             msBox.KeyPress += NumOnly_KeyPress;
             tip.SetToolTip(msBox, "Ctrl+V sonrasi bekleme (ms)");
             this.Controls.Add(msBox);
-            this.Controls.Add(MakeLabel("ms", 279, 22, bg, fg));
+            this.Controls.Add(MakeLabel("ms", 209, 22, bg, fg));
 
-            countBox = MakeBox("1", 306, 52, bg, fg);
+            countBox = MakeBox("1", 236, 52, bg, fg);
             countBox.KeyPress += NumOnly_KeyPress;
             tip.SetToolTip(countBox, "Metin kac kez tekrarlanacak");
             this.Controls.Add(countBox);
-            this.Controls.Add(MakeLabel("kere", 361, 34, bg, fg));
+            this.Controls.Add(MakeLabel("kere", 291, 34, bg, fg));
 
             timer = new System.Windows.Forms.Timer { Interval = 1000 };
             timer.Tick += Timer_Tick;
