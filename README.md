@@ -8,11 +8,11 @@ Kurulumsuz, tek dosyalık masaüstü yardımcı uygulaması. `.NET Framework 4.x
 
 - **START** (yeşil): gönderimi başlatır, **STOP** (kırmızı) olur.
 - **ms**: her gönderimden önce panoya kopyalayıp `Ctrl+V` yaptıktan sonra beklenecek süre (varsayılan `3000`).
-- **kere**: kaç kez gönderileceği (varsayılan `1`). Sayı bitince otomatik STOP olur.
+- **kere**: `Spam` kelimesinin kaç kez tekrarlanacağı (varsayılan `1`). Örn `2` → `Spam Spam`.
 
-Akış: panoya `Spam Spam` yaz → `Ctrl+V` → `ms` kadar bekle → `Enter`.
+Akış: panoya `Spam` (kere kadar, aralarında boşluk) yaz → `Ctrl+V` → `ms` kadar bekle → `Enter`.
 
-Renkler sistem temasından alınır. Textbox'lara tıklayıp doğrudan düzenleyebilirsin.
+Renkler sistem temasını (light/dark) algılayıp ona göre ayarlanır. Textbox'lara tıklayıp doğrudan düzenleyebilirsin; değişiklikler çalışırken anında geçerli olur, kaydetme gerekmez.
 
 ## Yeniden derleme
 
