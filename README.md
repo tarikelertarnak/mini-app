@@ -31,3 +31,7 @@ build.bat
 | `Spam.cs` | Kaynak kod |
 | `Spam.ico` | Uygulama ikonu (exe'ye gömülür) |
 | `build.bat` | Derleme betiği |
+
+## Sahip
+
+**Tarık Eler** — [github.com/tarikelertarnak](https://github.com/tarikelertarnak)
